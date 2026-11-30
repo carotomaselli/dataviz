@@ -1,11 +1,14 @@
+/* ============ Farben (dein dunkles Design) – hier alles zentral anpassen ============ */
 :root {
-  --ice: #7cffe8; /* Eiszapfen (Figma) */
-  --water: #9fddfc; /* Wasser (Figma) */
-  --accent: #dd36fa; /* Zeitstrahl-Griff (Figma) */
-  --ink: #111;
-  --muted: #5b6670;
-  --paper: #fff;
-  --deep: #0b4a70;
+  --bg: #2b2d36; /* Seitenhintergrund */
+  --ink: #fff; /* Text, Linien, Zeitstrahl */
+  --muted: #acbfcc; /* Nebentext */
+  --line: #e4e8ec; /* Trennlinie zur Seitenspalte */
+  --accent: #36f8ff; /* Zeitstrahl-Griff */
+  --ice: #9efce8; /* Legende Eis */
+  --water: #7dafcf; /* Legende Wasser */
+  --deep: #0b4a70; /* Beschriftung auf dem Wasser */
+  --hover: #36f8ff; /* Kontur beim Hovern */
 }
 * {
   box-sizing: border-box;
@@ -13,32 +16,42 @@
 html,
 body {
   margin: 0;
+  height: 100%;
 }
 body {
-  background: #000;
+  background: var(--bg);
   color: var(--ink);
   font-family: Inter, "Helvetica Neue", Arial, system-ui, sans-serif;
-  min-height: 100vh;
-  display: grid;
-  place-items: center;
-  padding: clamp(8px, 2vw, 32px);
+  display: block;
+  padding: 0;
+  min-height: 0;
 }
 .card {
-  background: var(--paper);
-  width: min(1360px, 100%);
+  position: relative;
+  background: var(--bg);
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
   display: grid;
   grid-template-columns: minmax(0, 1fr) 300px;
   gap: 0;
 }
+
+/* ============ Zeichnung ============ */
 .stage {
   position: relative;
-  padding: 20px 12px 16px 12px;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 12px 0 10px;
   min-width: 0;
 }
 #chart {
   display: block;
   width: 100%;
-  height: auto;
+  flex: 1 1 0;
+  height: 0;
+  min-height: 0;
   touch-action: manipulation;
 }
 #chart text {
@@ -54,31 +67,38 @@ body {
   font-size: 15px;
   font-weight: 600;
 }
+.axis line {
+  stroke: var(--ink);
+}
 .icicle {
-  fill: var(--ice);
   cursor: pointer;
-  transition:
-    opacity 0.25s,
-    filter 0.15s;
+  transition: opacity 0.25s;
   outline: none;
 }
-.icicle:hover,
-.icicle:focus-visible {
-  filter: brightness(0.9);
+.ice-body {
+  stroke: none;
+  vector-effect: non-scaling-stroke;
 }
-.icicle:focus-visible {
-  stroke: var(--ink);
-  stroke-width: 2;
+.ice-shade,
+.ice-hi {
+  pointer-events: none;
+}
+.ice-rings {
+  fill: none;
+  stroke: #fff;
+  stroke-opacity: 0.65;
+  stroke-width: 1;
+  pointer-events: none;
+}
+.icicle:hover .ice-body,
+.icicle:focus-visible .ice-body {
+  stroke: var(--hover);
+  stroke-width: 2.5;
 }
 .has-sel .icicle:not(.sel) {
   opacity: 0.28;
 }
-.icicle.sel {
-  stroke: var(--accent);
-  stroke-width: 2.5;
-}
 .drop {
-  fill: var(--ice);
   pointer-events: none;
 }
 .ripple {
@@ -92,7 +112,7 @@ body {
   position: absolute;
   pointer-events: none;
   background: var(--ink);
-  color: #fff;
+  color: var(--bg);
   font-size: 13px;
   padding: 5px 9px;
   transform: translate(-50%, -130%);
@@ -100,12 +120,13 @@ body {
   z-index: 3;
 }
 
-/* Zeitstrahl */
+/* ============ Zeitstrahl ============ */
 .timeline {
   display: flex;
   align-items: center;
   gap: 10px;
   margin-top: 6px;
+  padding: 0 3% 0 max(0px, calc(7% - 50px));
 }
 .play {
   flex: none;
@@ -113,7 +134,7 @@ body {
   height: 40px;
   border: 1px solid var(--ink);
   border-radius: 50%;
-  background: #fff;
+  background: transparent;
   display: grid;
   place-items: center;
   cursor: pointer;
@@ -213,11 +234,13 @@ body {
   white-space: nowrap;
 }
 
-/* Seitenspalte */
+/* ============ Seitenspalte ============ */
 .panel {
   padding: 28px 28px 24px 20px;
-  border-left: 1px solid #e3e8ec;
+  border-left: 1px solid var(--line);
   min-width: 0;
+  overflow-y: auto;
+  height: 100%;
 }
 .panel h1,
 .panel h2 {
@@ -297,6 +320,7 @@ dd {
 .close {
   float: right;
   background: none;
+  color: var(--ink);
   border: 1px solid var(--ink);
   padding: 4px 10px;
   font: inherit;
@@ -321,18 +345,65 @@ dd {
     sans-serif;
   fill: var(--muted);
 }
+.spark line {
+  stroke: var(--ink);
+}
+.spark line:first-of-type {
+  stroke: var(--muted);
+}
+.spark path {
+  stroke: var(--ink);
+}
 
+/* Ton-Schalter unten rechts in der Seitenspalte */
+.soundbtn {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--ink);
+  padding: 6px 14px;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  z-index: 2;
+}
+.soundbtn[aria-pressed="false"] {
+  color: var(--muted);
+  border-color: var(--muted);
+}
+.soundbtn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ============ Handy / schmale Fenster ============ */
 @media (max-width: 980px) {
+  html,
+  body {
+    height: auto;
+  }
   .card {
     grid-template-columns: 1fr;
+    height: auto;
+  }
+  .stage {
+    height: 75dvh;
   }
   .panel {
     border-left: 0;
-    border-top: 1px solid #e3e8ec;
+    border-top: 1px solid var(--line);
     padding: 20px;
+    height: auto;
   }
   .big {
     font-size: 52px;
+  }
+  .soundbtn {
+    position: static;
+    margin: 0 20px 20px;
+    justify-self: start;
   }
 }
 @media (prefers-reduced-motion: reduce) {
