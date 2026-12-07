@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Galicles – Schweizer Gletscher schmelzen</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body class="scrollpage">
+    <!-- ============ Startseite ============ -->
+    <section class="hero" id="start" aria-labelledby="heroTitle">
+      <div class="langwrap">
+          <button class="iconbtn langbtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Sprache" title="Sprache"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg></button>
+          <div class="langmenu" hidden role="menu">
+            <button type="button" data-lang="de" role="menuitemradio"><b>DE</b>Deutsch</button>
+            <button type="button" data-lang="en" role="menuitemradio"><b>EN</b>English</button>
+            <button type="button" data-lang="fr" role="menuitemradio"><b>FR</b>Français</button>
+            <button type="button" data-lang="it" role="menuitemradio"><b>IT</b>Italiano</button>
+            <button type="button" data-lang="rm" role="menuitemradio"><b>RM</b>Rumantsch</button>
+          </div>
+        </div>
+      <p class="kicker">Datenvisualisierung · GLAMOS 1915–2026 · Projektion bis 2100</p>
+      <h1 id="heroTitle">Galicles</h1>
+      <p class="hero-sub">Schweizer Gletscher schmelzen</p>
+      <p class="hero-lead">Seit 1915 haben die Schweizer Gletscher einen grossen Teil ihres Eises verloren. Diese Website zeigt am Beispiel von 12 gut vermessenen Gletschern, wie schnell das geht, welche Gletscher am meisten Wasser abgeben und was bis Ende des Jahrhunderts übrig bleiben könnte.</p>
+
+      <div class="kpis">
+        <div><b>36 %</b><span>des Eises dieser 12 Gletscher ist seit 1915 geschmolzen</span></div>
+        <div><b>10 km³</b><span>Eis sind verschwunden, rund 9 Milliarden Kubikmeter Wasser</span></div>
+        <div><b>−77 bis −98 %</b><span>Eisvolumen in Mitteleuropa bis 2100, je nach Klimaszenario</span></div>
+      </div>
+
+      <div class="cols">
+        <article>
+          <h2>Was das bedeutet</h2>
+          <ul>
+            <li><b>Wasser:</b> Gletscher speichern Wasser und geben es im heissen Sommer ab. Schwinden sie, fehlt dieses Schmelzwasser später in Flüssen und Seen.</li>
+            <li><b>Naturgefahren:</b> Wo Eis verschwindet, können neue Gletscherseen, Murgänge und Felsstürze entstehen.</li>
+            <li><b>Energie und Landschaft:</b> Wasserkraft, Tourismus und das Bild der Alpen verändern sich.</li>
+          </ul>
+        </article>
+        <article>
+          <h2>Die Daten</h2>
+          <ul>
+            <li>Messungen des Schweizer Gletschermessnetzes <b>GLAMOS</b>: jährliche Massenbilanz und Längenänderung.</li>
+            <li>Je 4 grosse, mittlere und kleine Gletscher mit den längsten Messreihen.</li>
+            <li>Das Eisvolumen ist <b>geschätzt</b> (aus der Fläche und der gemessenen Massenbilanz), die Zukunft ist eine <b>Projektion</b> nach Huss &amp; Hock (2015).</li>
+          </ul>
+        </article>
+        <article>
+          <h2>So liest du die Grafik</h2>
+          <ul>
+            <li>Jeder <b>Eiszapfen</b> ist ein Gletscher. Seine Länge zeigt, wie viel Eis seit 1915 übrig ist.</li>
+            <li>Das <b>Becken</b> unten sammelt das Schmelzwasser aller Gletscher.</li>
+            <li>Mit dem <b>Zeitstrahl</b> reist du von 1915 bis 2100. Klicke Zapfen an, um sie zu vergleichen.</li>
+            <li><b>Ton:</b> Jeder Tropfen klingt, grosse Gletscher tief, kleine hell. Wer schneller schmilzt, tropft öfter. Ein/aus über das Zahnrad.</li>
+          </ul>
+        </article>
+      </div>
+      <a class="scrollcue" href="#viz">Zur Grafik <span aria-hidden="true">↓</span></a>
+    </section>
+
+    <!-- ============ Grafik: ganzer Bildschirm ============ -->
+    <main class="card viz" id="viz">
+      <div class="topline">
+        <p class="stat" aria-live="polite"><b id="statPct">1915</b> <span id="statTxt"></span></p>
+        <span id="cmpHint" class="cmp-hint">Eiszapfen anklicken zum Vergleichen</span>
+        <div class="icons">
+          <button id="clearSel" class="linkbtn" type="button" hidden>Auswahl aufheben</button>
+          <div class="langwrap">
+            <button class="iconbtn langbtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Sprache" title="Sprache"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg></button>
+            <div class="langmenu" hidden role="menu">
+              <button type="button" data-lang="de" role="menuitemradio"><b>DE</b>Deutsch</button>
+              <button type="button" data-lang="en" role="menuitemradio"><b>EN</b>English</button>
+              <button type="button" data-lang="fr" role="menuitemradio"><b>FR</b>Français</button>
+              <button type="button" data-lang="it" role="menuitemradio"><b>IT</b>Italiano</button>
+              <button type="button" data-lang="rm" role="menuitemradio"><b>RM</b>Rumantsch</button>
+            </div>
+          </div>
+          <button id="infoBtn" class="iconbtn" type="button" aria-expanded="false" aria-controls="infoPanel" aria-label="Legende" title="Legende">i</button>
+          <button id="menuBtn" class="iconbtn" type="button" aria-expanded="false" aria-controls="menuPanel" aria-label="Einstellungen" title="Einstellungen">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 2.5h3.4l.5 2.6 1.9.8 2.2-1.5 2.4 2.4-1.5 2.2.8 1.9 2.6.5v3.4l-2.6.5-.8 1.9 1.5 2.2-2.4 2.4-2.2-1.5-1.9.8-.5 2.6h-3.4l-.5-2.6-1.9-.8-2.2 1.5-2.4-2.4 1.5-2.2-.8-1.9-2.6-.5v-3.4l2.6-.5.8-1.9-1.5-2.2 2.4-2.4 2.2 1.5 1.9-.8z" /><circle cx="12" cy="12" r="3.2" /></svg>
+          </button>
+        </div>
+
+        <!-- Legende hinter dem Info-Icon -->
+        <div id="infoPanel" class="pop" hidden>
+          <h3>Legende</h3>
+          <p class="pop-row"><i class="sw" style="--c:var(--gross)"></i><b>Gross</b> über 1 km³ Eis (1915)</p>
+          <p class="pop-row"><i class="sw" style="--c:var(--mittel)"></i><b>Mittel</b> 0,3 bis 1 km³</p>
+          <p class="pop-row"><i class="sw" style="--c:var(--klein)"></i><b>Klein</b> unter 0,3 km³</p>
+          <p class="pop-row"><i class="ln"></i>Umriss = Gletscher 1915 (100 %)</p>
+          <p class="pop-row"><i class="ring"></i>1 Linie auf dem Eis = <span id="lineLbl">0,2</span> km³ Eis</p>
+          <p class="pop-row"><i class="wt"></i>Becken = Schmelzwasser aller 12 Gletscher</p>
+          <p class="pop-row"><i class="ln" style="border-color:#ffd27a"></i>Ausgewählt: Umriss und Name in Markierungsfarbe</p>
+          <p class="pop-row small">Bis zu 3 Zapfen anklicken, nochmals klicken = abwählen. Ihr Anteil am Schmelzwasser erscheint farbig im Becken.</p>
+        </div>
+
+        <!-- Einstellungen hinter dem Menü-Icon -->
+        <div id="menuPanel" class="pop menu" hidden>
+          <h3>Einstellungen</h3>
+          <p class="mlabel">Zukunft ab 2026 <span class="mhint">· globale Erwärmung bis 2100</span></p>
+          <div class="pills">
+            <button type="button" class="sbtn" data-s="rcp26" aria-pressed="false" title="RCP2.6">Klimaschutz<small class="deg">≈ +1 °C</small></button>
+            <button type="button" class="sbtn" data-s="rcp45" aria-pressed="true" title="RCP4.5">Mittel<small class="deg">≈ +1,8 °C</small></button>
+            <button type="button" class="sbtn" data-s="rcp85" aria-pressed="false" title="RCP8.5">Weiter wie bisher<small class="deg">≈ +3,7 °C</small></button>
+          </div>
+          <p class="mlabel">Ordnen nach <span class="mhint">· grösste zuerst, von links</span></p>
+          <div class="pills">
+            <button type="button" class="segbtn" data-v="vol" aria-pressed="true">Volumen</button>
+            <button type="button" class="segbtn" data-v="area" aria-pressed="false">Fläche</button>
+            <button type="button" class="segbtn" data-v="melt" aria-pressed="false">Tempo</button>
+            <button type="button" class="segbtn" data-v="len" aria-pressed="false">Länge</button>
+          </div>
+          <select id="sortBy" hidden><option value="vol">vol</option><option value="area">area</option><option value="melt">melt</option><option value="len">len</option></select>
+          <p class="mlabel">Anzeigen</p>
+          <div id="legend" class="legend" role="group" aria-label="Grössenklassen ein- und ausblenden"></div>
+          <p class="mlabel">1 Linie auf dem Eis</p>
+          <select id="lineUnit" aria-label="Eismenge pro Linie">
+            <option value="0.05">0,05 km³ Eis</option>
+            <option value="0.1">0,1 km³ Eis</option>
+            <option value="0.2" selected>0,2 km³ Eis</option>
+            <option value="0.5">0,5 km³ Eis</option>
+            <option value="1">1 km³ Eis</option>
+          </select>
+          <p class="lineNote small" id="lineNote"></p>
+          <p class="mlabel">Ton</p>
+          <button id="sound" class="sbtn single" type="button" aria-pressed="true">Ton an</button>
+          <button id="resetOrder" class="linkbtn" type="button" hidden>Reihenfolge zurücksetzen</button>
+          <details class="how"><summary>Was bedeuten die Szenarien?</summary>
+            <p class="small">Die drei Zukünfte beruhen auf den RCP-Szenarien des Weltklimarats (IPCC, 5. Sachstandsbericht). RCP heisst «Representative Concentration Pathway»: ein möglicher Verlauf der Treibhausgase in der Luft. Die Zahl nennt den zusätzlichen Strahlungsantrieb im Jahr 2100 in Watt pro m².</p>
+            <p class="small"><b>Klimaschutz · RCP2.6</b>: Die Emissionen sinken rasch und konsequent. Die Erde erwärmt sich bis Ende Jahrhundert um etwa 1 °C (0,3–1,7 °C) gegenüber 1986–2005. In dieser Grafik verlieren die Gletscher bis 2100 rund 77 % ihres Eises von 2010.</p>
+            <p class="small"><b>Mittel · RCP4.5</b>: Die Emissionen steigen noch bis etwa 2040 und sinken dann. Erwärmung etwa 1,8 °C (1,1–2,6 °C). Gletscherverlust bis 2100 rund 89 %.</p>
+            <p class="small"><b>Weiter wie bisher · RCP8.5</b>: Die Emissionen steigen ungebremst weiter. Erwärmung etwa 3,7 °C (2,6–4,8 °C). Gletscherverlust bis 2100 rund 98 %.</p>
+            <p class="small">In den Alpen fällt die Erwärmung etwa doppelt so stark aus wie im globalen Mittel.</p>
+          </details>
+          <details class="how"><summary>Daten und Methode</summary>
+            <p class="small">GLAMOS (1915–2026). Volumen aus Fläche geschätzt und mit Massenbilanz zurückgerechnet. Projektion: Huss &amp; Hock (2015), Mitteleuropa, −77 / −89 / −98 % (2010–2100).</p>
+          </details>
+        </div>
+      </div>
+
+      <section class="stage" aria-label="Gletscher als Eiszapfen">
+        <div class="chartwrap" id="wrap">
+          <svg id="chart" role="img" aria-label="Eiszapfen für 12 Schweizer Gletscher. Länge = verbleibendes Eisvolumen seit 1915. Unten das Schmelzwasser."></svg>
+          <div id="tip" class="tip" hidden></div>
+        </div>
+        <div class="timeline">
+          <button id="play" class="play" type="button" aria-label="Zeitraffer abspielen">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path id="playIcon" d="M8 5v14l11-7z" /></svg>
+          </button>
+          <div class="track" id="track">
+            <output id="yearBubble" for="year">1915</output>
+            <input id="year" type="range" min="1915" max="2100" step="1" value="1915" aria-label="Jahr" />
+            <span class="end start">1915</span>
+            <span id="obsMark" class="obs-mark">Messungen bis 2026</span>
+            <span class="end finish">2100</span>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+      // Info und Menü: ausklappen, mit Esc oder Klick daneben wieder schliessen
+      {
+        const pairs = [['infoBtn', 'infoPanel'], ['menuBtn', 'menuPanel']];
+        const close = except => pairs.forEach(([b, p]) => { if (b !== except) { document.getElementById(p).hidden = true; document.getElementById(b).setAttribute('aria-expanded', 'false'); } });
+        pairs.forEach(([b, p]) => document.getElementById(b).addEventListener('click', e => {
+          e.stopPropagation(); close(b);
+          const pn = document.getElementById(p), open = pn.hidden; pn.hidden = !open; e.currentTarget.setAttribute('aria-expanded', open);
+        }));
+        document.querySelectorAll('.pop').forEach(p => p.addEventListener('click', e => e.stopPropagation()));
+        addEventListener('click', () => close());
+        addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+      }
+    </script>
+  </body>
+</html>
