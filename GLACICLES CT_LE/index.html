@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Glacicles – Schweizer Gletscher schmelzen</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="scrollpage">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+    <filter id="iceL" x="-10%" y="-30%" width="120%" height="160%" color-interpolation-filters="sRGB">
+      <feMorphology in="SourceAlpha" operator="erode" radius="5" result="inner"/>
+      <feGaussianBlur in="inner" stdDeviation="1.75" result="innerSoft"/>
+      <feComposite in="SourceAlpha" in2="innerSoft" operator="out" result="rim"/>
+      <feOffset in="SourceAlpha" dx="8.0" dy="8.0" result="shBR"/><feComposite in="SourceAlpha" in2="shBR" operator="out"/><feGaussianBlur stdDeviation="4.5" result="litTL"/>
+      <feOffset in="SourceAlpha" dx="-8.0" dy="-8.0" result="shTL"/><feComposite in="SourceAlpha" in2="shTL" operator="out"/><feGaussianBlur stdDeviation="4.5" result="litBR"/>
+      <feGaussianBlur in="SourceAlpha" stdDeviation="4" result="bump"/>
+      <feSpecularLighting in="bump" surfaceScale="5" specularConstant=".9" specularExponent="30" lighting-color="#ffffff" result="spec"><feDistantLight azimuth="225" elevation="42"/></feSpecularLighting>
+      <feComposite in="spec" in2="SourceAlpha" operator="in" result="specIn"/>
+      <feFlood flood-color="#5fb4e6" flood-opacity=".22"/><feComposite in2="SourceAlpha" operator="in" result="body"/>
+      <feFlood flood-color="#bfe6ff" flood-opacity=".18"/><feComposite in2="innerSoft" operator="in"/><feOffset dy="-5" result="glow0"/>
+      <feComposite in="glow0" in2="inner" operator="in" result="glow"/>
+      <feFlood flood-color="#cfeaff" flood-opacity=".22"/><feComposite in2="rim" operator="in" result="rimBase"/>
+      <feFlood flood-color="#ffffff" flood-opacity="1"/><feComposite in2="rim" operator="in"/><feComposite in2="litTL" operator="in" result="rimLit"/>
+      <feFlood flood-color="#a9dcff" flood-opacity=".55"/><feComposite in2="rim" operator="in"/><feComposite in2="litBR" operator="in" result="rimBack"/>
+      <feMerge><feMergeNode in="body"/><feMergeNode in="glow"/><feMergeNode in="rimBase"/><feMergeNode in="rimBack"/><feMergeNode in="rimLit"/><feMergeNode in="specIn"/></feMerge>
+    </filter>
+    <filter id="iceM" x="-10%" y="-30%" width="120%" height="160%" color-interpolation-filters="sRGB">
+      <feMorphology in="SourceAlpha" operator="erode" radius="3" result="inner"/>
+      <feGaussianBlur in="inner" stdDeviation="1.0499999999999998" result="innerSoft"/>
+      <feComposite in="SourceAlpha" in2="innerSoft" operator="out" result="rim"/>
+      <feOffset in="SourceAlpha" dx="4.800000000000001" dy="4.800000000000001" result="shBR"/><feComposite in="SourceAlpha" in2="shBR" operator="out"/><feGaussianBlur stdDeviation="2.7" result="litTL"/>
+      <feOffset in="SourceAlpha" dx="-4.800000000000001" dy="-4.800000000000001" result="shTL"/><feComposite in="SourceAlpha" in2="shTL" operator="out"/><feGaussianBlur stdDeviation="2.7" result="litBR"/>
+      <feGaussianBlur in="SourceAlpha" stdDeviation="2.5" result="bump"/>
+      <feSpecularLighting in="bump" surfaceScale="4" specularConstant=".9" specularExponent="30" lighting-color="#ffffff" result="spec"><feDistantLight azimuth="225" elevation="42"/></feSpecularLighting>
+      <feComposite in="spec" in2="SourceAlpha" operator="in" result="specIn"/>
+      <feFlood flood-color="#5fb4e6" flood-opacity=".22"/><feComposite in2="SourceAlpha" operator="in" result="body"/>
+      <feFlood flood-color="#bfe6ff" flood-opacity=".18"/><feComposite in2="innerSoft" operator="in"/><feOffset dy="-3" result="glow0"/>
+      <feComposite in="glow0" in2="inner" operator="in" result="glow"/>
+      <feFlood flood-color="#cfeaff" flood-opacity=".22"/><feComposite in2="rim" operator="in" result="rimBase"/>
+      <feFlood flood-color="#ffffff" flood-opacity="1"/><feComposite in2="rim" operator="in"/><feComposite in2="litTL" operator="in" result="rimLit"/>
+      <feFlood flood-color="#a9dcff" flood-opacity=".55"/><feComposite in2="rim" operator="in"/><feComposite in2="litBR" operator="in" result="rimBack"/>
+      <feMerge><feMergeNode in="body"/><feMergeNode in="glow"/><feMergeNode in="rimBase"/><feMergeNode in="rimBack"/><feMergeNode in="rimLit"/><feMergeNode in="specIn"/></feMerge>
+    </filter>
+  </defs></svg>
+    <!-- ============ Startseite ============ -->
+    <section class="hero" id="start" aria-labelledby="heroTitle">
+      
+      <div class="hero-top">
+        <div class="hero-title">
+          <h1 id="heroTitle">Glacicles</h1>
+          <p class="hero-sub">Schweizer Gletscher schmelzen</p>
+          <p class="hero-lead">Seit 1915 haben die Schweizer Gletscher einen grossen Teil ihres Eises verloren. Diese Website zeigt am Beispiel von 12 gut vermessenen Gletschern, wie schnell das geht, welche Gletscher am meisten Wasser abgeben und was bis Ende des Jahrhunderts übrig bleiben könnte. Die 12 Gletscher reichen von gross bis klein, damit alle Grössen von Schweizer Gletschern vertreten sind.</p>
+          <p class="hero-how"><b>So funktioniert es:</b> Jeder Eiszapfen ist ein Gletscher, seine Länge zeigt, wie viel Eis noch übrig ist. Das Becken darunter sammelt das Schmelzwasser. Mit dem Zeitstrahl reist du von 1915 bis 2100, ein Klick auf einen Zapfen vergleicht ihn mit anderen.</p>
+        </div>
+        <div class="hero-foot">
+          <div class="kpis">
+        <div><b>38 %</b><span>des Eises dieser 12 Gletscher ist seit 1915 geschmolzen</span><small class="kpisrc">Quelle: eigene Berechnung aus GLAMOS-Daten</small></div>
+        <div><b>11 km³</b><span>Eis sind verschwunden, rund 10 Milliarden Kubikmeter Wasser</span><small class="kpisrc">Quelle: eigene Berechnung aus GLAMOS-Daten</small></div>
+        <div><b>−77 % bis −98 %</b><span>Eisvolumen in Mitteleuropa bis 2100, je nach Klimaszenario</span><small class="kpisrc">Quelle: Huss &amp; Hock (2015)</small></div>
+      </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Grafik: ganzer Bildschirm ============ -->
+    <main class="card viz" id="viz">
+      <div class="topline">
+        <p class="stat" aria-live="polite"><b id="statPct">1915</b> <span id="statTxt"></span></p>
+        <div class="icons">
+          <div class="langwrap">
+            <button class="iconbtn langbtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Sprache" title="Sprache"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg></button>
+            <div class="langmenu" hidden role="menu">
+              <button type="button" data-lang="de" role="menuitemradio"><b>DE</b>Deutsch</button>
+              <button type="button" data-lang="en" role="menuitemradio"><b>EN</b>English</button>
+              <button type="button" data-lang="fr" role="menuitemradio"><b>FR</b>Français</button>
+              <button type="button" data-lang="it" role="menuitemradio"><b>IT</b>Italiano</button>
+              <button type="button" data-lang="rm" role="menuitemradio"><b>RM</b>Rumantsch</button>
+            </div>
+          </div>
+          <button id="sound" class="iconbtn soundbtn" type="button" aria-pressed="true" aria-label="Ton aus" title="Ton aus">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="mnote" d="M10 3v11.2A3.6 3.6 0 1 0 12 17.4V8h6V3z" /><path class="mute" d="M4 4l16 16" /></svg>
+          </button>
+          <button id="infoBtn" class="iconbtn" type="button" aria-expanded="false" aria-controls="infoPanel" aria-label="Legende" title="Legende">i</button>
+        </div>
+
+        <!-- Legende hinter dem Info-Icon -->
+        <div id="infoPanel" class="pop" hidden>
+          <h3>Legende</h3>
+          <p class="pop-row"><i class="sw" style="--c:var(--gross)"></i><b>Gross</b> über 1 km³ Eis (1915)</p>
+          <p class="pop-row"><i class="sw" style="--c:var(--mittel)"></i><b>Mittel</b> 0,3 bis 1 km³</p>
+          <p class="pop-row"><i class="sw" style="--c:var(--klein)"></i><b>Klein</b> unter 0,3 km³</p>
+          <p class="pop-row"><i class="ln ln-dot"></i><span class="lt">Umriss = Gletscher 1915 (100 %)</span></p>
+          <p class="pop-row"><svg class="lgico" viewBox="0 0 40 56" aria-hidden="true"><path d="M6 2h28L22 50q-2 4-4 0z" fill="rgba(200,235,255,.18)" stroke="#fff" stroke-width="2"/><path d="M9 12h22M12 22h16M15 32h10M17 42h6" stroke="#fff" stroke-width="2.4"/></svg><span class="lt">1 Linie auf dem Eis = <span id="lineLbl">0,2</span> km³ Eis</span></p>
+          <p class="pop-row"><svg class="lgico" viewBox="0 0 28 32" aria-hidden="true" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h8M13 4v4"/><path d="M3 11h14a6 6 0 0 1 6 6v2h-5v-2a1 1 0 0 0-1-1H3z" fill="rgba(255,255,255,.12)"/><path d="M3 9v9"/><path d="M20.5 23c0 0-1.8 2.4-1.8 3.6a1.8 1.8 0 0 0 3.6 0c0-1.2-1.8-3.6-1.8-3.6z" fill="#6fb6e3" stroke="#cfeaff" stroke-width="1.2"/></svg><span class="lt">Becken = Schmelzwasser aller 12 Gletscher</span></p>
+          <p class="pop-row"><svg class="lgico" viewBox="0 0 24 32" aria-hidden="true"><path d="M12 2C12 2 3 14 3 20.5a9 9 0 0 0 18 0C21 14 12 2 12 2z" fill="#6fb6e3" fill-opacity=".55" stroke="#cfeaff" stroke-width="1.6"/><path d="M8 21a4 4 0 0 0 3 4" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg><span class="lt">1 Tropfen = 2 % des Gletschers</span></p>
+          <p class="pop-row"><i class="ln ln-sel"></i>Ausgewählt: 1. durchgezogen, 2. gestrichelt, 3. gepunktet</p>
+          <p class="pop-row small">Bis zu 3 Zapfen anklicken, nochmals klicken = abwählen. Ihr Anteil am Schmelzwasser erscheint farbig im Becken.</p>
+          <details class="how"><summary>So liest du die Grafik</summary><ul class="howlist">
+            <li>Jeder <b>Eiszapfen</b> ist ein Gletscher. Seine Länge zeigt, wie viel Eis seit 1915 übrig ist.</li>
+            <li>Das <b>Becken</b> unten sammelt das Schmelzwasser aller Gletscher.</li>
+            <li>Mit dem <b>Zeitstrahl</b> reist du von 1915 bis 2100. Klicke Zapfen an, um sie zu vergleichen.</li>
+            <li><b>Vergleichen:</b> Ziehe einen Zapfen auf einen anderen, dann rastet er ein und die Silhouetten liegen übereinander. Wegziehen löst ihn wieder.</li>
+            <li><b>Ton:</b> Jeder Tropfen klingt, grosse Gletscher tief, kleine hell. Wer schneller schmilzt, tropft öfter. Ein/aus über das Noten-Symbol oben rechts.</li>
+          </ul></details>
+        </div>
+      </div>
+
+        <div class="filterbar" role="toolbar" aria-label="Filter">
+          <span class="flabel">Grösse</span>
+          <div id="legend" class="legend" role="group" aria-label="Grössenklassen ein- und ausblenden"></div>
+          <span class="fsep" aria-hidden="true"></span>
+          <span class="flabel">Ordnen</span>
+          <div class="pills sortpills">
+            <button type="button" class="segbtn" data-tip="tipVol" data-v="vol" aria-pressed="true">Volumen</button>
+            <button type="button" class="segbtn" data-tip="tipArea" data-v="area" aria-pressed="false">Fläche</button>
+            <button type="button" class="segbtn" data-tip="tipMelt" data-v="melt" aria-pressed="false">Tempo</button>
+            <button type="button" class="segbtn" data-tip="tipLen" data-v="len" aria-pressed="false">Länge</button>
+          </div>
+          
+          <span class="menuwrap"><button id="menuBtn" class="iconbtn" type="button" aria-expanded="false" aria-controls="menuPanel" aria-label="Einstellungen" title="Weitere Optionen">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="chev" d="M7 10l5 5 5-5" /></svg>
+          </button>
+
+        <!-- Einstellungen hinter dem Menü-Icon -->
+        <div id="menuPanel" class="pop menu" hidden>
+          <h3>Einstellungen</h3>
+          <select id="sortBy" hidden><option value="vol">vol</option><option value="area">area</option><option value="melt">melt</option><option value="len">len</option></select>
+          <p class="mlabel">Linien auf dem Eis</p>
+          <div class="lineexp"><svg viewBox="0 0 40 56" aria-hidden="true"><path d="M6 2h28L22 50q-2 4-4 0z" fill="rgba(200,235,255,.18)" stroke="#fff" stroke-width="1.2"/><path d="M9 12h22M12 22h16M15 32h10M17 42h6" stroke="#fff" stroke-width="1.4"/></svg>
+            <p class="small">Jede waagrechte Linie auf einem Eiszapfen steht für die gewählte Menge Eis. Wer mehr Linien hat, hat mehr Eis – so lassen sich die Gletscher direkt vergleichen.</p></div>
+          <label class="lineunit"><span class="mlabel">1 Linie =</span>
+          <select id="lineUnit" aria-label="Eismenge pro Linie">
+            <option value="0.05">0,05 km³ Eis</option>
+            <option value="0.1">0,1 km³ Eis</option>
+            <option value="0.2" selected>0,2 km³ Eis</option>
+            <option value="0.5">0,5 km³ Eis</option>
+            <option value="1">1 km³ Eis</option>
+          </select></label>
+          <p class="lineNote small" id="lineNote"></p>
+          <button id="resetOrder" class="linkbtn" type="button" hidden>Reihenfolge zurücksetzen</button>
+          <details class="how"><summary>Daten und Methode</summary>
+            <p class="small">GLAMOS (1915–2026): jährliche Massenbilanz, geodätische Volumenänderungen, Längenänderungen. Volumen aus Fläche geschätzt und mit der Massenbilanz zurückgerechnet; Jahre ohne Messung an die geodätischen Volumenänderungen angepasst. Projektion: Huss &amp; Hock (2015), Mitteleuropa, −77 / −89 / −98 % (2010–2100).</p>
+          </details>
+        </div>
+          </span>
+          <button id="clearSel" class="linkbtn" type="button" hidden>Auswahl aufheben</button>
+        </div>
+
+      <div class="vizbody">
+      <section class="stage" aria-label="Gletscher als Eiszapfen">
+        <div class="chartwrap" id="wrap">
+          <svg id="chart" role="img" aria-label="Eiszapfen für 12 Schweizer Gletscher. Länge = verbleibendes Eisvolumen seit 1915. Unten das Schmelzwasser."></svg>
+          <div id="tip" class="tip" hidden></div>
+        </div>
+        <div class="timeline">
+          <button id="play" class="play" type="button" aria-label="Zeitraffer abspielen">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path id="playIcon" d="M8 5v14l11-7z" /></svg>
+          </button>
+          <div class="track" id="track">
+            <output id="yearBubble" for="year">1915</output>
+            <input id="year" type="range" min="1915" max="2100" step="1" value="1915" aria-label="Jahr" />
+            <span class="end start">1915</span>
+            <span id="obsMark" class="obs-mark">Messungen bis 2026</span>
+            <span class="end finish">2100</span>
+          </div>
+        </div>
+        <div class="scenrow"><span class="flabel">Zukunft</span>
+          <div class="pills scenpills">
+            <button type="button" class="sbtn" data-s="rcp26" aria-pressed="false" title="RCP2.6">Klimaschutz<small class="deg">≈ +1 °C</small></button>
+            <button type="button" class="sbtn" data-s="rcp45" aria-pressed="true" title="RCP4.5">Mittel<small class="deg">≈ +1,8 °C</small></button>
+            <button type="button" class="sbtn" data-s="rcp85" aria-pressed="false" title="RCP8.5">Weiter wie bisher<small class="deg">≈ +3,7 °C</small></button>
+          </div>
+        </div>
+      </section>
+      <aside class="side" id="side" aria-label="Vergleich">
+        <button class="sidetoggle iconbtn" id="sideToggle" type="button" aria-expanded="true" aria-label="Seitenleiste"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg></button>
+        <div class="sideinner" id="sideInner"></div>
+      </aside>
+      </div>
+    </main>
+    <section class="info" id="info" aria-label="Hintergrund">
+      
+      <h2 class="info-title">Hintergrund</h2>
+      <div class="cols infocols">
+        <article>
+          <h2>Was das für uns bedeutet</h2>
+          <div class="kpis factbox"><div><b>≈ 60 %</b><span>des Schweizer Stroms stammen aus Wasserkraft</span></div></div>
+          <p class="factsrc">Quelle: Bundesamt für Energie BFE, Statistik der Wasserkraft 2025</p>
+          <ul>
+            <li><b>Wasser im Sommer:</b> In heissen, trockenen Sommern speisen Gletscher Flüsse wie Rhein und Rhone. Fehlt dieses Wasser, leiden Landwirtschaft, Schifffahrt und Ökosysteme.</li>
+            <li><b>Strom:</b> Wasserkraft liefert rund 60 % des Schweizer Stroms. Weniger Schmelzwasser verändert, wann und wie viel Wasser in die Stauseen fliesst.</li>
+            <li><b>Naturgefahren:</b> Wo Eis verschwindet, können neue Gletscherseen, Murgänge und Felsstürze entstehen.</li>
+            <li><b>Natur und Landschaft:</b> Kälteliebende Pflanzen und Tiere verlieren Lebensraum, und das Bild der Alpen ändert sich für immer.</li>
+          </ul>
+        </article>
+        <article>
+          <h2>Was du tun kannst</h2>
+          <div class="kpis factbox"><div><b>≈ 1/3</b><span>der Schweizer Treibhausgase stammt aus dem Verkehr – dort kann jede und jeder viel bewirken</span></div></div>
+          <p class="factsrc">Quelle: Bundesamt für Umwelt BAFU, Treibhausgasinventar 2024</p>
+          <ul>
+            <li><b>Unterwegs:</b> Zug, Velo und ÖV statt Auto und Flugzeug. Der Verkehr ist die grösste Quelle von Treibhausgasen in der Schweiz.</li>
+            <li><b>Zuhause:</b> Heizen ohne Öl und Gas, gut dämmen, Strom sparen und erneuerbaren Strom wählen.</li>
+            <li><b>Essen:</b> Weniger Fleisch, saisonal und regional, keine Lebensmittel wegwerfen.</li>
+            <li><b>Mitreden:</b> Abstimmen, wählen und darüber reden. Klimaschutz entscheidet sich auch in der Politik.</li>
+            <li>Gletscher reagieren mit Verzögerung: Ein Teil des Eises ist schon verloren. Doch jedes Zehntelgrad weniger Erwärmung rettet Eis.</li>
+          </ul>
+        </article>
+        <article>
+          <h2>Die Klimaszenarien (RCP)</h2>
+          <div class="kpis factbox"><div><b>2 ×</b><span>so stark hat sich die Schweiz erwärmt wie der globale Durchschnitt</span></div></div>
+          <p class="factsrc">Quelle: MeteoSchweiz, Klimaszenarien CH2025</p>
+          <ul>
+            <li>RCP steht für <b>Representative Concentration Pathway</b>: ein möglicher Verlauf der Treibhausgase bis 2100, festgelegt vom Weltklimarat (IPCC).</li>
+            <li><b>Klimaschutz (RCP2.6):</b> Die Emissionen sinken rasch. Die Erde erwärmt sich bis Ende Jahrhundert um etwa 1 °C.</li>
+            <li><b>Mittel (RCP4.5):</b> Die Emissionen steigen bis etwa 2040 und sinken dann. Erwärmung etwa 1,8 °C.</li>
+            <li><b>Weiter wie bisher (RCP8.5):</b> Die Emissionen steigen ungebremst. Erwärmung etwa 3,7 °C.</li>
+            <li>In den Alpen ist die Erwärmung etwa doppelt so stark. Darum verlieren die Gletscher bis 2100 je nach Szenario rund 77 bis 98 % ihres Eises.</li>
+          </ul>
+        </article>
+        <article>
+          <h2>Die Daten</h2>
+          <div class="kpis factbox"><div><b>über 100 Jahre</b><span>lang messen Fachleute einige dieser Gletscher schon – darum sind sie so gut belegt</span></div></div>
+          <p class="factsrc">Quelle: GLAMOS – Glacier Monitoring Switzerland</p>
+          <ul>
+            <li>Messungen des Schweizer Gletschermessnetzes <b>GLAMOS</b>: jährliche Massenbilanz und Längenänderung.</li>
+            <li>Je 4 grosse, mittlere und kleine Gletscher mit den längsten Messreihen.</li>
+            <li>Das Eisvolumen ist <b>geschätzt</b> (aus der Fläche und der gemessenen Massenbilanz), die Zukunft ist eine <b>Projektion</b> nach Huss &amp; Hock (2015).</li>
+          </ul>
+        </article>
+      </div>
+      <p class="info-src">Quellen: GLAMOS – Glacier Monitoring Switzerland; Huss &amp; Hock (2015); IPCC, 5. Sachstandsbericht (2013); Bundesamt für Umwelt BAFU; Bundesamt für Energie BFE.</p>
+    </section>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+    <script src="data.js"></script>
+    <script src="i18n.js"></script>
+    <script src="app.js"></script>
+    <script>
+      // Info und Menü: ausklappen, mit Esc oder Klick daneben wieder schliessen
+      {
+        const pairs = [['infoBtn', 'infoPanel'], ['menuBtn', 'menuPanel']];
+        const close = except => pairs.forEach(([b, p]) => { if (b !== except) { document.getElementById(p).hidden = true; document.getElementById(b).setAttribute('aria-expanded', 'false'); } });
+        pairs.forEach(([b, p]) => document.getElementById(b).addEventListener('click', e => {
+          e.stopPropagation(); close(b);
+          const pn = document.getElementById(p), open = pn.hidden; pn.hidden = !open; e.currentTarget.setAttribute('aria-expanded', open);
+        }));
+        document.querySelectorAll('.pop').forEach(p => p.addEventListener('click', e => e.stopPropagation()));
+        addEventListener('click', () => close());
+        addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+      }
+    </script>
+  </body>
+</html>
